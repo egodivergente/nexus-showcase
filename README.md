@@ -34,7 +34,7 @@ Capturas reales de la aplicación Android · 26 de noviembre de 2026.
   </tr>
 </table>
 
-**[Abrir el escaparate visual con las 17 capturas →](https://egodivergente.github.io/nexus-showcase/)**
+**[Abrir el escaparate visual con las 17 capturas →](https://egodivergente.com/nexus-showcase/)**
 
 También puedes recorrer la [galería completa dentro de GitHub](docs/GALERIA.md).
 
