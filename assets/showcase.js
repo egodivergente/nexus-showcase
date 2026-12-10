@@ -43,7 +43,14 @@
   function renderViewer() {
     const entry = viewerEntries[current];
     setZoom(false);
-    viewerImage.src = entry.src;
+    const nextUrl = new URL(entry.src, location.href).href;
+    if (viewerImage.src !== nextUrl) {
+      viewerImage.classList.add('is-loading');
+      viewerImage.src = entry.src;
+      if (viewerImage.complete && viewerImage.naturalWidth > 0) {
+        viewerImage.classList.remove('is-loading');
+      }
+    }
     viewerImage.alt = entry.alt;
     document.getElementById('viewer-title').textContent = entry.title;
     document.getElementById('viewer-caption').textContent = entry.caption;
@@ -71,6 +78,8 @@
     document.getElementById('viewer-close').focus();
   }));
 
+  viewerImage.addEventListener('load', () => viewerImage.classList.remove('is-loading'));
+  viewerImage.addEventListener('error', () => viewerImage.classList.remove('is-loading'));
   document.getElementById('viewer-close').addEventListener('click', () => dialog.close());
   document.getElementById('viewer-prev').addEventListener('click', () => step(-1));
   document.getElementById('viewer-next').addEventListener('click', () => step(1));
